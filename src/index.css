@@ -1,0 +1,56 @@
+:root {
+  --scrollbar-track: #f6f8f3;
+  --scrollbar-thumb: #c9d4c9;
+}
+
+[data-theme='dark'] {
+  --scrollbar-track: #0b1712;
+  --scrollbar-thumb: #2a4536;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.lucide {
+  stroke-width: 1.75;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid var(--scrollbar-track);
+  border-radius: 999px;
+}
+
+.recharts-surface:focus {
+  outline: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
