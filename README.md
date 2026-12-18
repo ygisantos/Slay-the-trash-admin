@@ -1,0 +1,1 @@
+# Slay-the-trash-admin
