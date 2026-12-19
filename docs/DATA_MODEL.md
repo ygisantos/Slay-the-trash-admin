@@ -1,6 +1,6 @@
 # Slay the Trash data model
 
-This document describes what the Unity game actually writes, as verified against the game scripts and a live Firestore read of project `slay-the-trash-42545`. Field names are exact; spelling quirks such as `recicled_trash` are intentional because they are the stored names. The admin project is a local admin tool; authentication and rules changes are out of scope. Its only write path is the password reset and its matching activity entry. The Unity project is not modified.
+This document describes what the Unity game actually writes, as verified against the game scripts and a live Firestore read of project `slay-the-trash-42545`. Field names are exact; spelling quirks such as `recicled_trash` are intentional because they are the stored names. The admin project is an admin tool; app-level authentication and rules changes are out of scope, though the dashboard is hosted behind Vercel Authentication. Its only write path is the password reset and its matching activity entry. Firebase access rules are unchanged. The Unity project is not modified.
 
 ## Source files in the Unity project
 

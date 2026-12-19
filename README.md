@@ -2,7 +2,7 @@
 
 Admin console for the **Slay the Trash** Unity game (Firebase project `slay-the-trash-42545`).
 
-The project includes the **data layer**, a **light/dark UI**, Excel export, and password reset for player accounts. It remains a **local admin tool** with no admin login and no invented score history. The only write operation is the password reset and its matching audit activity. The Unity project is untouched.
+The project includes the **data layer**, a **light/dark UI**, Excel export, and password reset for player accounts. It has no app-level admin login and no invented score history. The deployed production site is protected by **Vercel Authentication**. The only write operation is the password reset and its matching audit activity. The Unity project is untouched.
 
 - React 19 + Vite 8 + TypeScript
 - Material UI 9 with a custom 8px, forest/lime design system
@@ -39,6 +39,23 @@ Useful scripts:
 | `npm run lint` | Oxlint |
 | `npm run test` | Vitest unit tests |
 | `npm run data:check` | Live Firestore connection check (counts + users field-mask check) |
+| `npm run deploy:preview` | Build and deploy a protected Vercel preview |
+| `npm run deploy` | Build and deploy to protected Vercel production |
+
+## Deployment (Vercel)
+
+**Production:** https://slay-the-trash-admin.vercel.app
+
+- Vercel Hobby project: `ygisantos-projects/slay-the-trash-admin`
+- Deployment Protection: **Vercel Authentication**, scope **All Deployments**
+- Unauthenticated requests, including production deep links, redirect to Vercel SSO.
+- The app has no separate admin login. Access is managed by which Vercel accounts can view the project.
+- Vercel Hobby does not include Password Protection and allows one external access user. More collaborators require a paid plan.
+- Build settings are in `vercel.json`: Vite, output `dist`, SPA rewrites, and basic security headers.
+- Firebase settings are stored as Vercel environment variables for production, preview, and development.
+- Redeploy with `npm run deploy` after running `npx vercel@latest login` on the machine.
+
+**Important security boundary:** Vercel Authentication protects the dashboard URL and its assets. It does not change Firebase access rules or make the Firestore backend private. The Unity client still uses the project's existing Firestore access model. See the [Vercel Hobby plan](https://vercel.com/docs/plans/hobby) and [Vercel Authentication](https://vercel.com/docs/deployment-protection/methods-to-protect-deployments/vercel-authentication) documentation for the hosting limits.
 
 ## What is implemented
 
@@ -130,7 +147,7 @@ Password reset mirrors the game's `ChangePassword` write:
 - show the generated password once in a revealable/copyable dialog
 - add a best-effort `Authentication` activity entry describing the reset
 
-The password is never read back from Firestore by the UI. The tool does not add admin authentication; it remains local and trusted. Existing game sessions may keep their cached profile until the next login.
+The password is never read back from Firestore by the UI. The app does not implement its own admin login; the deployed dashboard is gated at the Vercel layer. Existing game sessions may keep their cached profile until the next login.
 
 ## Verification performed
 
@@ -143,12 +160,15 @@ The password is never read back from Firestore by the UI. The tool does not add 
 - Excel exports were downloaded and validated as `.xlsx` zip workbooks from All Users' Scores and Activity Logs.
 - Browser interactions checked: activity action filter, score sort direction toggle, older quest-day navigation, usage breakdown accordion, selecting a second card collection, opening the user detail drawer, opening the mobile navigation drawer, and opening the password reset dialog.
 - An isolated probe user confirmed the live reset flow: generated password length 14, displayed by default, persisted password matched, `password_update_at` was set, the audit entry was created, and the probe plus audit entry were removed. Final live counts returned to the baseline (11 users, 28 activity logs).
+- Production deployment on Vercel was verified behind a temporary automation bypass: all eight routes plus 404 loaded, Firebase reads succeeded from the production domain, the theme toggle worked, and Excel export downloaded successfully. The bypass was removed afterward. Unauthenticated production URLs redirect to Vercel SSO.
 
 The live check deliberately prints **counts and field names only**, not player data.
 
 ## Project layout
 
 ```text
+vercel.json             Vite build, SPA rewrites, security headers
+.vercelignore           Local env/project files excluded from Vercel uploads
 src/
   App.tsx              Route-level lazy loading
   theme.ts             Light/dark tokens, typography, component overrides
@@ -197,13 +217,13 @@ docs/
 
 ## Scope and known limitations
 
-1. **Local-only scope.** This build is for local/trusted use. Admin login, Firestore rule changes, and deployment hardening are intentionally out of scope.
+1. **Trusted-access scope.** The dashboard is deployed behind Vercel Authentication (All Deployments), but the app has no admin login and Firestore rules are unchanged. Hosting protection does not make the database itself private.
 2. **Only password reset writes.** The tool updates `password`/`password_update_at` and adds a best-effort activity entry. No other game data is written.
 3. **Existing passwords are never read by this UI.** `users` is read through a REST field mask. The generated password is shown once after a reset and is not stored in the admin app. The Unity project is unchanged.
 4. **Only best scores exist.** The game stores a personal best per dungeon. Per-run score history would require a Unity write-path change, which is intentionally not made here. See the proposed schema in the data-model doc.
 5. **Large collections are bounded at 5,000 documents per read.** That is sufficient for the current dataset; usage analytics are computed client-side.
 6. **No composite indexes are required by this build.** The reads use document-ID ordering and bounded batches.
 
-This local admin build is complete for the current Firebase data. If requirements later expand beyond local/trusted use, the natural additions would be admin authentication, server-side aggregation, and a Unity score-history write path. Those are not part of this task.
+This admin build is complete for the current Firebase data. If requirements later expand beyond trusted access, the natural additions would be app-level admin authentication, server-side aggregation, and a Unity score-history write path. Those are not part of this task.
 
 See [docs/DATA_MODEL.md](docs/DATA_MODEL.md) for the exact collection paths, field names, joins, and edge cases.

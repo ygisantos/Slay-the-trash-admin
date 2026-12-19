@@ -12,6 +12,9 @@ dist
 dist-ssr
 coverage
 
+# Vercel project link
+.vercel
+
 # Local environment files
 .env
 .env.*
