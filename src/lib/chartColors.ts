@@ -23,6 +23,7 @@ const LIGHT_CHART = {
     DailyQuest: '#BF8E35',
     Game: '#C15A46',
     Collection: '#7461A3',
+    Administration: '#A15B7B',
   } as Record<string, string>,
   dungeonColors: {
     1: '#1B3B2C',
@@ -100,6 +101,7 @@ const DARK_CHART = {
     DailyQuest: '#D9B25A',
     Game: '#E17F69',
     Collection: '#A68FD9',
+    Administration: '#D28AA8',
   } as Record<string, string>,
   dungeonColors: {
     1: '#7BC79C',

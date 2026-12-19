@@ -9,6 +9,11 @@ const ActivityLogsPage = lazy(() =>
     default: module.ActivityLogsPage,
   })),
 );
+const AdminUsersPage = lazy(() =>
+  import('./pages/AdminUsersPage').then((module) => ({
+    default: module.AdminUsersPage,
+  })),
+);
 const AllUserScoresPage = lazy(() =>
   import('./pages/AllUserScoresPage').then((module) => ({
     default: module.AllUserScoresPage,
@@ -125,6 +130,14 @@ export default function App() {
           element={
             <LazyPage>
               <ActivityLogsPage />
+            </LazyPage>
+          }
+        />
+        <Route
+          path="admin/users"
+          element={
+            <LazyPage>
+              <AdminUsersPage />
             </LazyPage>
           }
         />

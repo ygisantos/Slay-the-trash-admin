@@ -152,6 +152,14 @@ KPI grid → trend and action mix → hourly and top-user charts → scan counte
 
 Account KPI cards → searchable/filterable table → right-side detail drawer. The drawer header is solid forest; the body uses flat field rows and bordered micro-panels only for water values. The password panel opens a confirmation dialog, then shows the generated password in a revealable field with Copy and Done actions. The password is shown once and is not stored in the admin app.
 
+### Admin sign-in
+
+A server-rendered, self-contained sign-in page with the same forest/lime brand language and automatic light/dark preference support. It has no app bundle or external asset requests. The form posts to the admin login endpoint; invalid credentials show a compact inline error.
+
+### Admin users
+
+KPI row → admin table. The current admin is marked “You”; other rows expose disable/enable and remove icon actions with confirmation dialogs. Status chips use the shared active/disabled language. The add-admin dialog uses the same flat bordered surface and compact inputs as the password reset flow. Admin actions are written to the activity log and exported with the page’s Excel action.
+
 ### Excel exports
 
 Every data view has an outlined Export Excel action in the header. Exports are styled workbooks with dark header rows, frozen headers, readable column widths, and multiple sheets for combined views. The Excel writer is loaded only when an export is requested.
@@ -166,7 +174,7 @@ Player search list on the left; collection summary, stored counters, disabled-ca
 
 ### Activity Logs
 
-KPI row → compact filter panel → paginated table. Action labels use the same outlined-chip language as account statuses. The event ID and technical identifiers are not shown.
+KPI row → compact filter panel → paginated table. Action labels use the same outlined-chip language as account statuses. Admin authentication and account-management events use the `Administration` action and share the dashboard action mix. The event ID and technical identifiers are not shown.
 
 ## State and interaction rules
 
@@ -183,8 +191,10 @@ KPI row → compact filter panel → paginated table. Action labels use the same
 - Tokens and component overrides: `src/theme.ts`
 - Theme provider and persistence: `src/themeMode.tsx`, `src/themeModeContext.ts`
 - Global shell: `src/components/AppShell.tsx`
+- Admin account menu and password dialog: `src/components/AdminAccountMenu.tsx`, `src/components/ChangeAdminPasswordDialog.tsx`
 - Shared primitives: `src/components/PageHeader.tsx`, `SectionCard.tsx`, `StatCard.tsx`, `DataTable.tsx`, `InlineNotice.tsx`, `QueryStates.tsx`, `ExportButton.tsx`
 - Password reset dialog: `src/components/PasswordResetDialog.tsx`
+- Admin sign-in page and gate: `server/admin/loginPage.ts`, `proxy.ts`
 - Password generation: `src/lib/password.ts`
 - Workbook writer: `src/lib/excel.ts`
 - Chart wrappers: `src/components/charts/`

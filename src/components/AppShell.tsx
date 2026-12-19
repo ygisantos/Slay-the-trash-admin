@@ -28,6 +28,7 @@ import {
   Recycle,
   RefreshCw,
   ScrollText,
+  ShieldCheck,
   Sun,
   Trophy,
   Users,
@@ -36,6 +37,7 @@ import {
 import { useState, type ReactNode } from 'react';
 import { Link as RouterLink, Outlet, useLocation } from 'react-router-dom';
 
+import { AdminAccountMenu } from './AdminAccountMenu';
 import { brandColors } from '../theme';
 import { useThemeMode } from '../themeModeContext';
 
@@ -102,6 +104,16 @@ const NAVIGATION_GROUPS: Array<{
         to: '/activity-logs',
         label: 'Activity logs',
         icon: <ScrollText size={16} />,
+      },
+    ],
+  },
+  {
+    label: 'Administration',
+    items: [
+      {
+        to: '/admin/users',
+        label: 'Admin users',
+        icon: <ShieldCheck size={16} />,
       },
     ],
   },
@@ -400,6 +412,7 @@ export function AppShell() {
               spacing={0.75}
               sx={{ alignItems: 'center', flexShrink: 0 }}
             >
+              <AdminAccountMenu />
               <Tooltip
                 title={mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               >

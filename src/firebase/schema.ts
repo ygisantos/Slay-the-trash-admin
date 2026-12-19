@@ -67,4 +67,5 @@ export const SCORE_HISTORY_ACTIONS = {
   collection: 'Collection',
   dailyQuest: 'DailyQuest',
   leaderboard: 'Leaderboard',
+  administration: 'Administration',
 } as const;
